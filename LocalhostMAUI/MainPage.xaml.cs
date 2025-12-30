@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿
+using System.Threading.Tasks;
 
 namespace LocalhostMAUI
 {
@@ -21,6 +22,20 @@ namespace LocalhostMAUI
             var response= await httpClient.GetAsync($"{baseUrl}/WeatherForecast");
 
             var data= await response.Content.ReadAsStringAsync();
+            apiResponse.Text = data;
+        }
+
+        private async void OnCallHttpsApiBtnClicked(object sender, EventArgs e)
+        {
+
+            var httpClient = new HttpClientService().GetPlatformSpecificHttpClient();
+            var baseUrl = DeviceInfo.Platform == DevicePlatform.Android
+                ? "https://10.0.2.2:7219"
+                : "https://localhost:7219";
+            var response = await httpClient.GetAsync($"{baseUrl}/WeatherForecast");
+
+            var data = await response.Content.ReadAsStringAsync();
+            apiResponse.Text = data;
         }
     }
 }
